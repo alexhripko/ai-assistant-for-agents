@@ -10,6 +10,8 @@ These are two of the most useful things my AI assistant does for me. Below is wh
 
 ## Part 1: Monday seller updates
 
+*Want the real thing? My actual Monday skill and stats card script are in [monday-updates/](monday-updates/).*
+
 ### What it does
 Every Monday morning, Claude pulls each listing's numbers for the week and drafts a seller update email for every active listing, with a branded stats card in the email. The drafts are sitting in Gmail when I sit down. I add showings, feedback and my recommendation, then hit send.
 
@@ -84,6 +86,8 @@ Once it works, schedule it to run every Monday at 9 AM, and the check-in at
 ---
 
 ## Part 2: The daily dashboard
+
+*Want more detail? The full build plan and my cleaned code are in [dashboard/](dashboard/PLAN.md).*
 
 ### What it does
 Instead of reading a long morning briefing, I open one page. Claude refreshes it every morning from my calendar, inbox, CRM and to-do list. It's built as a Claude artifact (a private web page in my Claude account), so it works on my phone too.

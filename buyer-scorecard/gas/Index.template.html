@@ -1,0 +1,698 @@
+<title>Home Scorecard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: one narrow column built for a phone in the car after a showing; tabs for Homes, Rankings, Insights, Setup. */
+:root{
+  --bg:#ffffff; --surface:#ffffff; --sunk:#f4f1ec; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e7e7e7;
+  --red:#e53329; --red-text:#c4261c; --red-soft:#f4f1ec; --good:#1d6b46; --good-soft:#f4f1ec; --bad:#b8142c; --bad-soft:#f4f1ec; --warn:#8a5a00; --warn-soft:#f4f1ec;
+  --display:"Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --body:Jost, "Futura PT", Futura, "Helvetica Neue", Arial, sans-serif;
+  --r:0px;
+  color-scheme:light;
+}
+/* Light and bright on purpose: no dark theme, even when the viewer's device is in dark mode. */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.brand{background:#fff;border-bottom:3px solid #cf1f29}
+.brand .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand img{display:block;height:auto}
+.brand .logo{width:min(230px,58vw)}
+.brand .rlp{width:86px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;letter-spacing:.005em}
+h1{font-size:2.1rem;line-height:1.1}
+h2{font-size:1.55rem;line-height:1.15}
+h3{font-size:1.25rem}
+.hero{padding-block:22px 6px;display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;border-bottom:1px solid var(--line);margin-block:14px 18px;overflow-x:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 .92rem var(--body);padding:12px 12px 10px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .9rem var(--body);padding:10px 14px;border-radius:8px;cursor:pointer;min-height:42px}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:none}
+.btn:disabled{opacity:.5;cursor:default}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.chip.good{background:var(--good-soft);color:var(--good)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.red{background:var(--red-soft);color:var(--red)}
+.notice{border-radius:var(--r);padding:12px 14px;background:var(--warn-soft);color:var(--ink);font-size:.9rem}
+.notice.info{background:var(--sunk)}
+/* home list */
+.home{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.home:hover{border-color:var(--muted)}
+.home .addr{font-weight:600;font-size:1.02rem;min-width:0}
+.home .meta{grid-column:1;color:var(--muted);font-size:.85rem;min-width:0}
+.home .status{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.score{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums;grid-row:1/3;grid-column:2;text-align:right}
+.score small{font-family:var(--body);font-size:.7rem;font-weight:600;color:var(--muted);display:block;letter-spacing:.06em;text-transform:uppercase}
+.score.na{color:var(--muted);font-size:1.4rem}
+/* detail */
+.detail-head{display:flex;flex-direction:column;gap:4px}
+.back{align-self:flex-start}
+.crit{display:flex;flex-direction:column;gap:6px;padding-block:12px;border-top:1px solid var(--line)}
+.crit:first-of-type{border-top:0}
+.crit .lbl{font-weight:600}
+.crit .hint{font-size:.83rem;color:var(--muted)}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.scale button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .9rem var(--body);height:38px;border-radius:7px;cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
+.scale button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.scale-ends{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted)}
+.cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cat-pct{font-variant-numeric:tabular-nums;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 .84rem var(--body);padding:7px 11px;border-radius:999px;cursor:pointer}
+.tag[data-v="1"]{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.tag[data-v="-1"]{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.tag[data-v="1"]::before{content:"+ "}
+.tag[data-v="-1"]::before{content:"\2212 "}
+.tag-group{display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .9rem var(--body);padding:9px 14px;border-radius:8px;cursor:pointer;flex:1;min-width:90px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+label.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--red);flex:none}
+textarea,input[type=text],input[type=number],input[type=date],select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field>span{font-size:.82rem;font-weight:600;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.savebar{position:sticky;bottom:0;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.saved{font-size:.85rem;color:var(--muted)}
+.partner{display:flex;flex-direction:column;gap:6px;background:var(--sunk);border-radius:var(--r);padding:14px}
+/* rankings */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:.9rem;vertical-align:top}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+.rank{font-family:var(--display);font-weight:700;font-size:1.3rem;width:1%}
+.big{font-weight:700;font-size:1.05rem}
+.bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin-top:6px;min-width:60px}
+.bar i{display:block;height:100%;background:var(--red)}
+.gap-flag{color:var(--warn);font-size:.8rem}
+/* agent */
+.agent{display:flex;gap:14px;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.agent img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
+.agent .who{min-width:0}
+.agent .name{font-family:var(--display);font-weight:700;font-size:1.25rem}
+.sel{user-select:all}
+.weights{display:grid;grid-template-columns:1fr 90px;gap:8px 12px;align-items:center}
+.total{font-weight:700;font-variant-numeric:tabular-nums}
+.insight{display:flex;flex-direction:column;gap:4px}
+.insight b{font-weight:600}
+.sums{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;padding:14px}
+.sum{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sum-l{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sum-v{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.sum-v.na{color:var(--muted)}
+.sum-n{font-size:.75rem;color:var(--muted)}
+.sum.comb .sum-v{color:var(--red)}
+@media (prefers-reduced-motion:no-preference){.tag,.scale button,.seg button{transition:background .12s,border-color .12s}}
+
+/* Design: Jost Light text, Cormorant Garamond headings and numbers,
+   square corners, hairlines, black primary button, red only as a fine rule or accent. */
+*{border-radius:0 !important}
+body{font-weight:300}
+b,strong{font-weight:500}
+.brand{border-bottom:2px solid var(--red)}
+h1,h2,h3{font-weight:500}
+.eyebrow{color:var(--red-text);letter-spacing:.24em;font-weight:400}
+.tab{font:400 .74rem var(--body);letter-spacing:.18em;text-transform:uppercase}
+.tab[aria-selected="true"]{border-bottom-color:var(--ink)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline-color:var(--ink)}
+.card{border:0;border-top:1px solid var(--ink);padding:18px 2px}
+.btn{font:400 .74rem var(--body);letter-spacing:.16em;text-transform:uppercase;border-color:var(--ink);background:transparent}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:transparent;color:var(--ink)}
+.btn.ghost{border-color:transparent}
+.chip{font-weight:400;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;background:transparent;padding:2px 0;color:var(--muted)}
+.chip.good{background:transparent;color:var(--good)}
+.chip.bad{background:transparent;color:var(--bad)}
+.chip.warn{background:transparent;color:var(--warn)}
+.chip.red{background:transparent;color:var(--red-text)}
+.notice{background:var(--sunk)}
+.home .addr{font-family:var(--display);font-weight:500;font-size:1.45rem;line-height:1.15}
+.score{font-weight:500;font-size:2.4rem;font-variant-numeric:lining-nums tabular-nums}
+.score small{font-weight:400;letter-spacing:.2em}
+.crit .lbl{font-weight:400}
+.scale button{font-weight:400}
+.tag{font-weight:400}
+.tag[data-v="1"]{background:#fff;border-color:var(--good);color:var(--good)}
+.tag[data-v="-1"]{background:#fff;border-color:var(--bad);color:var(--bad)}
+.seg button{font-weight:400}
+.field>span{font-weight:400;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+textarea:focus,input:focus,select:focus{border-color:var(--ink);outline:none}
+.tablewrap{border:0;border-top:1px solid var(--ink)}
+th{font-weight:400;letter-spacing:.2em}
+.rank,.sum-v,.agent .name{font-weight:500}
+.big,.total,.cat-pct{font-weight:500}
+.bar{height:3px}
+.bar i{background:var(--ink)}
+.sum-l{font-weight:400;letter-spacing:.2em}
+.sum.comb .sum-v{color:var(--ink)}
+.sum.comb{box-shadow:inset 0 -2px 0 var(--red)}
+.agent img{border-radius:0 !important}
+</style>
+
+<header class="brand"><div class="wrap">
+  <img class="logo" alt="Team logo" src="__LOGO__">
+  <img class="rlp" alt="Brokerage logo" src="__RLP__">
+</div></header>
+
+<main class="wrap" data-k="<?= token ?>">
+  <section class="hero">
+    <span class="eyebrow" id="eyebrow">Home scorecard</span>
+    <h1 id="title">Your home scorecard</h1>
+    <p class="muted" id="subtitle" style="margin:0">Score each home after you see it. Your rankings build as you go.</p>
+    <div class="row" id="whoRow" style="margin-top:6px"></div>
+  </section>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-tab="homes" aria-selected="true">Homes</button>
+    <button class="tab" role="tab" data-tab="rank" aria-selected="false">Rankings</button>
+    <button class="tab" role="tab" data-tab="insights" aria-selected="false">What we're noticing</button>
+    <button class="tab" role="tab" data-tab="setup" aria-selected="false">How scoring works</button>
+  </nav>
+
+  <div id="view"><div class="notice info">Loading your homes&hellip;</div></div>
+
+  <footer class="agent">
+    <img alt="Your agent" src="__HEAD__">
+    <div class="who">
+      <div class="name" id="agentName">Your Name</div>
+      <div class="muted small" id="agentRole">REALTOR&reg;, Your Team</div>
+      <div class="small">Your Brokerage</div>
+      <div class="small"><span class="sel" id="agentPhone">555-555-5555</span> &middot; <span class="sel" id="agentEmail">you@example.com</span></div>
+    </div>
+  </footer>
+</main>
+
+<script type="application/json" id="mock">__MOCK__</script>
+<script>
+(() => {
+// ---------- reference data ----------
+const TYPES = {detached:"Detached", semi:"Semi-detached", town:"Townhouse", condo:"Condo apartment", acreage:"Acreage"};
+const ALL = Object.keys(TYPES);
+const CATS = [
+  {id:"location", label:"Location and neighbourhood"},
+  {id:"value", label:"Value and costs"},
+  {id:"home", label:"The home itself"}
+];
+const DEFAULT_WEIGHTS = {
+  detached:{location:35,value:30,home:35}, semi:{location:35,value:30,home:35},
+  town:{location:35,value:35,home:30}, condo:{location:40,value:35,home:25}, acreage:{location:25,value:30,home:45}
+};
+const C = (id,cat,label,hint,types) => ({id,cat,label,hint,types:types||ALL});
+const CRIT = [
+  C("commute","location","Commute","Time to work, school and the places you go most."),
+  C("amenities","location","Amenities and schools","Groceries, parks, pathways, schools and transit nearby.",["detached","semi","town","condo"]),
+  C("feel","location","Street and neighbourhood feel","How the street, neighbours and area felt to you."),
+  C("backing","location","What it backs onto and noise","Green space, a lane, a busy road, a train line, a commercial strip.",["detached","semi","town"]),
+  C("condo_location","location","Building location and noise","Street noise, nightlife, views and what is next door.",["condo"]),
+  C("access","location","Road access and winter upkeep","Paved or gravel, who clears it, distance from the highway.",["acreage"]),
+  C("connect","location","Internet and cell coverage","Can you work from here?",["acreage"]),
+  C("privacy","location","Privacy and neighbours","How close and how visible the neighbours are.",["acreage"]),
+  C("resale","location","Future resale","Would this be easy to sell in five or ten years?"),
+
+  C("price_value","value","Value for the price","Does the price feel fair for what you get?"),
+  C("monthly","value","Monthly running costs","Property tax, utilities and insurance, as best you can tell."),
+  C("fees","value","Condo fees and what they cover","Are the fees reasonable for what is included?",["town","condo"]),
+  C("building_health","value","Building and complex health","Reserve fund, special assessments, age and how it is run.",["town","condo"]),
+  C("immediate","value","Work needed right away","What you would have to fix or change before or soon after moving in."),
+  C("systems","value","Roof, windows, furnace and hot water","Age and condition of the big-ticket items.",["detached","semi","acreage"]),
+  C("well_septic","value","Well, septic and water","Water source, water quality and septic condition.",["acreage"]),
+
+  C("size","home","Size and space","Overall square footage and how much room it feels like."),
+  C("beds_baths","home","Bedrooms and bathrooms","Number, size and where they are."),
+  C("floorplan","home","Floor plan and flow","How the rooms connect and how you would live in it."),
+  C("kitchen","home","Kitchen","Layout, storage, counter space and condition."),
+  C("finishes","home","Condition and finishes","Flooring, paint, bathrooms and overall upkeep."),
+  C("light","home","Natural light and exposure","Which way it faces and how bright it felt."),
+  C("basement","home","Basement","Finished or not, ceiling height, potential.",["detached","semi","town"]),
+  C("garage","home","Garage, parking and storage","Garage size, driveway, storage space.",["detached","semi","town"]),
+  C("yard","home","Yard and outdoor space","Size, privacy, sun and how usable it is.",["detached","semi","town"]),
+  C("shared_wall","home","Shared walls and noise","How much you noticed the neighbours.",["semi","town","condo"]),
+  C("parking_storage","home","Parking and storage","Underground or surface, titled or assigned, storage locker.",["condo"]),
+  C("outdoor","home","Balcony or patio","Size, privacy and which way it faces.",["condo"]),
+  C("amen_bldg","home","Building amenities","Gym, bike storage, concierge, guest parking.",["condo"]),
+  C("land","home","Land and outbuildings","Usable land, shop, barn, fencing.",["acreage"]),
+];
+const TAGS = [
+  {g:"Style and layout", types:["detached","semi","town","acreage"], t:["Two storey","Bungalow","Bi-level","Split-level","Open concept","Separate rooms","Main-floor office or bedroom","Upper-floor laundry","Primary ensuite","Walk-in closet","High ceilings","Finished basement","Separate side entrance"]},
+  {g:"Style and layout", types:["condo"], t:["Open concept","Separate rooms","Den or office","In-suite laundry","Primary ensuite","Walk-in closet","High ceilings","Corner unit","High floor","Ground floor","Concrete building","Wood-frame building"]},
+  {g:"Kitchen and finishes", types:ALL, t:["Updated kitchen","Dated kitchen","Galley kitchen","Kitchen island","Updated bathrooms","Dated bathrooms","Lots of natural light","Dark or low light","Move-in ready","Needs work","Odours","Signs of water or damp"]},
+  {g:"Outside and lot", types:["detached","semi","town"], t:["Backs onto green space","Backs onto busy road","Corner lot","Cul-de-sac","South-facing yard","North-facing yard","Big yard","Small yard","Front attached garage","Detached garage","No garage","Back lane","Deck or patio","Mature trees"]},
+  {g:"Townhouse", types:["town"], t:["End unit","Interior unit","Private yard","Low fees","High fees","Pet friendly"]},
+  {g:"Building", types:["condo"], t:["Underground parking","Surface parking","Titled parking","Storage locker","Balcony","Elevator","Gym or amenities","Pet friendly","Low fees","High fees","Concierge"]},
+  {g:"Acreage", types:["acreage"], t:["Well water","Municipal water","Shop or outbuilding","Paved road","Gravel road","Treed","Open land","Mountain views","Fenced"]},
+  {g:"Neighbourhood", types:ALL, t:["Walkable","Near schools","Near transit","Quiet street","Busy street","Established area","Newer community","Near parks and pathways"]},
+];
+const DEFAULT_DB = {
+  detached:["Major structural or foundation issue","Commute is too long","Over our budget","Backs onto a busy road","More work than we are ready for"],
+  semi:["Major structural or foundation issue","Commute is too long","Over our budget","Backs onto a busy road","More work than we are ready for"],
+  town:["Commute is too long","Over our budget","Special assessment or weak reserve fund","No garage or parking","Pet or rental rules don't work for us"],
+  condo:["Commute is too long","Over our budget","Special assessment or weak reserve fund","No in-suite laundry","No parking","Pet or rental rules don't work for us"],
+  acreage:["Well or septic problems","Commute is too long","Over our budget","Poor road access","No usable internet"]
+};
+const GUT = [["yes","Could see us here"],["maybe","Maybe"],["no","Not for us"]];
+
+// ---------- state ----------
+const S = {db:null, user:null, uid:null, owner:false, cfg:null, homes:{}, scores:{}, claims:{}, mySlot:null, actAs:null, tab:"homes", open:null, loaded:{cfg:false,homes:false,scores:false,claims:false}, err:null};
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const view = $("#view");
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const cfg = () => S.cfg || {};
+const people = () => (cfg().people && cfg().people.length ? cfg().people : [{slot:"p1",name:"You"}]);
+const couple = () => people().length > 1;
+const nameOf = slot => (people().find(p=>p.slot===slot)||{}).name || "Scorer";
+const hhType = () => cfg().type || "detached";
+const typeOf = h => (h && h.type) || hhType();
+const weights = () => cfg().weights || DEFAULT_WEIGHTS[hhType()];
+const critsFor = type => CRIT.filter(c=>c.types.includes(type));
+const tagsFor = type => TAGS.filter(g=>g.types.includes(type));
+const dealbreakers = () => cfg().dealbreakers || DEFAULT_DB[hhType()];
+const scoreKey = (hid,slot) => hid+"--"+slot;
+const sc = (hid,slot) => S.scores[scoreKey(hid,slot)] || null;
+const activeSlot = () => S.owner ? (S.actAs || people()[0].slot) : S.mySlot;
+
+// ---------- scoring ----------
+function catPct(s, type, cat){
+  if(!s||!s.c) return null;
+  const vals = critsFor(type).filter(c=>c.cat===cat).map(c=>s.c[c.id]).filter(v=>typeof v==="number");
+  if(!vals.length) return null;
+  return vals.reduce((a,b)=>a+b,0)/vals.length*10;
+}
+function overall(s, type){
+  if(!s) return null;
+  const w = weights(); let tot=0, wsum=0;
+  CATS.forEach(k=>{const p=catPct(s,type,k.id); if(p!=null){tot+=p*(w[k.id]||0); wsum+=(w[k.id]||0);}});
+  return wsum ? Math.round(tot/wsum) : null;
+}
+function ratedCount(s,type){ if(s&&s.hidden) return s.rated||0; if(!s||!s.c) return 0; return critsFor(type).filter(c=>typeof s.c[c.id]==="number").length; }
+function isDone(s){ return !!(s && s.done); }
+function ruledOut(hid){ return people().some(p=>{const s=sc(hid,p.slot); return s && s.db && s.db.length;}); }
+function bothDone(hid){ return people().every(p=>isDone(sc(hid,p.slot))); }
+function canSee(hid, slot){
+  // Owner sees everything. A person always sees their own. Partner scores stay hidden until this person has finished the home.
+  if(S.owner) return true;
+  const rec=sc(hid,slot); if(rec && rec.hidden) return false;
+  if(slot===S.mySlot) return true;
+  return isDone(sc(hid,S.mySlot));
+}
+function combined(hid){
+  const h=S.homes[hid]; const t=typeOf(h);
+  const vals = people().map(p=>{const s=sc(hid,p.slot); return isDone(s)?overall(s,t):null;});
+  if(vals.some(v=>v==null)) return null;
+  return Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+}
+function tone(v){ return v==null?"":v>=75?"good":v>=55?"warn":"bad"; }
+
+// ---------- writes (one at a time per doc, debounced) ----------
+const pending = {}; const timers = {}; const inflight = {};
+let saveState = "";
+function setSaved(t){ saveState=t; const el=$("#savedNote"); if(el) el.textContent=t; }
+function queueScore(hid, slot, mut){
+  const key=scoreKey(hid,slot);
+  const base = pending[key] || JSON.parse(JSON.stringify(S.scores[key] || {homeId:hid, slot, c:{}, tags:{}, db:[], note:"", gut:null, done:false}));
+  mut(base); base.updatedAt = new Date().toISOString();
+  base.score = overall(base, typeOf(S.homes[hid]));
+  pending[key]=base; S.scores[key]=base; setSaved("Saving…");
+  clearTimeout(timers[key]); timers[key]=setTimeout(()=>flush(key),900);
+}
+function flush(key){
+  if(inflight[key]){ timers[key]=setTimeout(()=>flush(key),500); return; }
+  const body=pending[key]; if(!body) return; delete pending[key];
+  inflight[key]=true;
+  API.call("saveScore", [TOKEN, body.homeId, body.slot, body])
+    .then(()=>{ setSaved("Saved"); })
+    .catch(e=>{ setSaved("Couldn't save. Check your connection, then tap again."); if(!pending[key]) pending[key]=body; })
+    .finally(()=>{ inflight[key]=false; });
+}
+function alertBox(msg){ const n=document.createElement("div"); n.className="notice"; n.textContent=msg; view.prepend(n); setTimeout(()=>n.remove(),6000); }
+
+// ---------- render ----------
+function render(){
+  renderHead();
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===S.tab)));
+  if(S.err){ view.innerHTML = `<div class="notice">${esc(S.err)}</div>`; return; }
+  if(!S.db){ view.innerHTML = `<div class="notice info">Connecting&hellip;</div>`; return; }
+  if(!S.loaded.cfg || !S.loaded.homes || !S.loaded.scores){ view.innerHTML=`<div class="notice info">Loading your homes&hellip;</div>`; return; }
+  if(!S.owner && !S.mySlot){ return renderClaim(); }
+  if(S.tab==="homes") return S.open ? renderDetail(S.open) : renderHomes();
+  if(S.tab==="rank") return renderRank();
+  if(S.tab==="insights") return renderInsights();
+  if(S.tab==="setup") return renderSetup();
+}
+function renderHead(){
+  const ppl=people();
+  const names = ppl.map(p=>p.name).join(" and ");
+  $("#title").textContent = cfg().title || (S.cfg ? (couple()? `${names}'s home scorecard` : `${names}'s home scorecard`) : "Your home scorecard");
+  $("#eyebrow").textContent = `Home scorecard · ${TYPES[hhType()]||""}${cfg().sample?" · Sample data":""}`;
+  const row=$("#whoRow"); row.innerHTML="";
+  if(!S.cfg) return;
+  if(S.owner){
+    row.innerHTML = `<span class="chip red">Agent view</span>` + (couple()? `<span class="small muted">Scoring as</span>`+ppl.map(p=>`<button class="btn ghost small" data-actas="${p.slot}" aria-pressed="${activeSlot()===p.slot}" style="${activeSlot()===p.slot?'border-color:var(--ink)':''}">${esc(p.name)}</button>`).join("") : "");
+  } else if(S.mySlot){
+    row.innerHTML = `<span class="chip">Scoring as ${esc(nameOf(S.mySlot))}</span>`;
+  }
+}
+function renderClaim(){
+  view.innerHTML = `<div class="card stack"><h2>Who's scoring?</h2>
+  <p class="muted" style="margin:0">Pick your name. Each of you scores on your own, and you'll only see the other person's scores for a home once you've finished yours.</p>
+  <div class="seg">${people().map(p=>`<button data-claim="${p.slot}">${esc(p.name)}</button>`).join("")}</div></div>`;
+}
+function statusChips(hid){
+  const h=S.homes[hid]; const t=typeOf(h);
+  return people().map(p=>{
+    const s=sc(hid,p.slot); const mine = p.slot===activeSlot();
+    const label = mine && !S.owner ? "You" : p.name;
+    if(isDone(s)){
+      if(canSee(hid,p.slot)) return `<span class="chip ${tone(overall(s,t))}">${esc(label)}: ${overall(s,t)}</span>`;
+      return `<span class="chip">${esc(label)}: done</span>`;
+    }
+    const n=ratedCount(s,t);
+    return `<span class="chip ${mine?"red":""}">${esc(label)}: ${n? "in progress":"not scored"}</span>`;
+  }).join("") + (ruledOut(hid)?`<span class="chip bad">Dealbreaker</span>`:"");
+}
+function sortedHomes(){
+  return Object.entries(S.homes).sort((a,b)=>String(b[1].shown||"").localeCompare(String(a[1].shown||""))||String(a[1].address).localeCompare(String(b[1].address)));
+}
+function fmtPrice(p){ const n=Number(p); return n? "$"+n.toLocaleString("en-CA") : ""; }
+function fmtDate(d){ if(!d) return ""; const x=new Date(d+"T12:00:00"); return isNaN(x)? d : x.toLocaleDateString("en-CA",{weekday:"short",month:"short",day:"numeric"}); }
+function renderHomes(){
+  const list=sortedHomes();
+  let html = "";
+  if(S.owner) html += `<div class="row" style="justify-content:space-between"><span class="muted small">${list.length} home${list.length===1?"":"s"} viewed</span><button class="btn" id="addHomeBtn">Add a home</button></div><div id="addHome"></div>`;
+  if(!list.length){
+    html += `<div class="card stack"><h3>No homes yet</h3><p class="muted" style="margin:0">After each showing, the homes you saw will appear here, ready to score.</p></div>`;
+  } else {
+    // group by showing date
+    let last=null;
+    list.forEach(([id,h])=>{
+      if(h.shown!==last){ last=h.shown; html+=`<div class="eyebrow" style="margin-top:14px">${h.shown?`Seen ${esc(fmtDate(h.shown))}`:"Date not set"}</div>`; }
+      const c = combined(id); const mine = sc(id,activeSlot()); const t=typeOf(h);
+      const showNum = couple()? (c!=null && canSee(id, people()[1].slot) && canSee(id, people()[0].slot) ? c : null) : (isDone(mine)?overall(mine,t):null);
+      html += `<button class="card home" data-open="${esc(id)}">
+        <span class="addr">${esc(h.address)}</span>
+        <span class="score ${showNum==null?"na":""}">${showNum==null?"&ndash;":showNum}<small>${couple()?"Combined":"Score"}</small></span>
+        <span class="meta">${[h.community, fmtPrice(h.price), TYPES[t]].filter(Boolean).map(esc).join(" · ")}</span>
+        <span class="status">${statusChips(id)}</span>
+      </button>`;
+    });
+  }
+  view.innerHTML = `<div class="stack">${html}</div>`;
+}
+function renderDetail(hid){
+  const h=S.homes[hid]; if(!h){ S.open=null; return renderHomes(); }
+  const slot=activeSlot(); const s=sc(hid,slot)||{c:{},tags:{},db:[],note:"",gut:null,done:false}; const t=typeOf(h);
+  const tagsState=s.tags||{};
+  let html = `<div class="stack">
+  <button class="btn ghost back" data-back="1">&larr; All homes</button>
+  <div class="detail-head"><span class="eyebrow">${esc([TYPES[t], h.shown?("Seen "+fmtDate(h.shown)):null].filter(Boolean).join(" · "))}</span>
+    <h2>${esc(h.address)}</h2>
+    <div class="muted">${[h.community, fmtPrice(h.price), h.mls?("MLS® "+h.mls):null].filter(Boolean).map(esc).join(" · ")}</div>
+    ${h.url?`<a class="small" href="${esc(h.url)}" target="_blank" rel="noopener">See the photos and details &rarr;</a>`:""}
+  </div>`;
+  // Score summary for this home: each person and the combined score.
+  {
+    const cells = people().map(p=>{
+      const ps=sc(hid,p.slot); const label = (p.slot===slot && !S.owner) ? "You" : p.name;
+      const v = isDone(ps) && canSee(hid,p.slot) ? overall(ps,t) : null;
+      const note = v!=null ? "" : (isDone(ps) ? "Finished" : "Not finished");
+      return `<div class="sum"><span class="sum-l">${esc(label)}</span><span class="sum-v ${v==null?"na":""}">${v==null?"&ndash;":v}</span><span class="sum-n">${note}</span></div>`;
+    });
+    if(couple()){
+      const cb = people().every(p=>canSee(hid,p.slot)) ? combined(hid) : null;
+      cells.push(`<div class="sum comb"><span class="sum-l">Combined</span><span class="sum-v ${cb==null?"na":""}">${cb==null?"&ndash;":cb}</span><span class="sum-n">${cb==null?"Shows once you've both finished":"Out of 100"}</span></div>`);
+    }
+    html += `<div class="card sums">${cells.join("")}</div>`;
+    if(ruledOut(hid)) html += `<div class="notice small">A dealbreaker was ticked for this home, so it's out of the rankings.</div>`;
+  }
+  if(S.owner && couple()) html += `<div class="notice info small">You're entering scores for <b>${esc(nameOf(slot))}</b>. Switch at the top of the page.</div>`;
+  // gut
+  html += `<div class="card stack"><h3>First impression</h3><div class="seg">${GUT.map(([k,l])=>`<button data-gut="${k}" aria-pressed="${s.gut===k}">${l}</button>`).join("")}</div></div>`;
+  // criteria
+  const w=weights();
+  CATS.forEach(cat=>{
+    const cs=critsFor(t).filter(c=>c.cat===cat.id); const p=catPct(s,t,cat.id);
+    html += `<div class="card"><div class="cat-head"><h3>${cat.label}</h3><span class="small muted">${w[cat.id]||0}% of score${p!=null?` · <span class="cat-pct">${Math.round(p)}</span>`:""}</span></div>`;
+    cs.forEach(c=>{
+      const v=s.c?s.c[c.id]:null;
+      html += `<div class="crit"><span class="lbl">${esc(c.label)}</span><span class="hint">${esc(c.hint)}</span>
+        <div class="scale" role="group" aria-label="${esc(c.label)}">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-crit="${c.id}" data-val="${n}" aria-pressed="${v===n}">${n}</button>`).join("")}</div>
+        <div class="scale-ends"><span>Poor</span><span>Excellent</span></div></div>`;
+    });
+    html += `</div>`;
+  });
+  // tags
+  html += `<div class="card stack"><div><h3>What stood out</h3><p class="muted small" style="margin:2px 0 0">Tap once for something you liked (+), twice for something you didn't (&minus;), three times to clear.</p></div>`;
+  tagsFor(t).forEach(g=>{
+    html += `<div class="tag-group"><span class="eyebrow">${esc(g.g)}</span><div class="tags">${g.t.map(x=>`<button class="tag" data-tag="${esc(x)}" data-v="${tagsState[x]||0}">${esc(x)}</button>`).join("")}</div></div>`;
+  });
+  html += `</div>`;
+  // dealbreakers
+  const dbl=dealbreakers(); const mydb=s.db||[];
+  html += `<div class="card stack"><div><h3>Dealbreakers</h3><p class="muted small" style="margin:2px 0 0">Tick any that apply. A home with a dealbreaker drops out of the rankings.</p></div>
+    <div>${dbl.map((d,i)=>`<label class="check"><input type="checkbox" id="db_${i}" data-db="${esc(d)}" ${mydb.includes(d)?"checked":""}><span>${esc(d)}</span></label>`).join("")}</div></div>`;
+  // notes
+  html += `<div class="card stack"><label class="field" for="note"><span>Notes</span><textarea id="note" placeholder="Anything you want to remember about this home">${esc(s.note||"")}</textarea></label></div>`;
+  // partner
+  if(couple()){
+    const other = people().find(p=>p.slot!==slot); const os=sc(hid,other.slot);
+    if(canSee(hid,other.slot) && isDone(os)){
+      const gaps = critsFor(t).filter(c=>s.c&&os.c&&typeof s.c[c.id]==="number"&&typeof os.c[c.id]==="number"&&Math.abs(s.c[c.id]-os.c[c.id])>=3);
+      html += `<div class="partner"><h3>${esc(other.name)}'s take</h3>
+        <div class="row"><span class="chip ${tone(overall(os,t))}">${esc(other.name)}: ${overall(os,t)}</span>${isDone(s)?`<span class="chip ${tone(overall(s,t))}">${S.owner?esc(nameOf(slot)):"You"}: ${overall(s,t)}</span><span class="chip">Combined: ${combined(hid)??"–"}</span>`:""}</div>
+        ${os.gut?`<span class="small">First impression: ${esc((GUT.find(g=>g[0]===os.gut)||[])[1]||"")}</span>`:""}
+        ${gaps.length?`<span class="gap-flag">You two see these differently: ${gaps.map(c=>`${esc(c.label)} (${s.c[c.id]} vs ${os.c[c.id]})`).join(", ")}. Worth a chat.</span>`:""}
+        ${os.note?`<span class="small muted">"${esc(os.note)}"</span>`:""}
+      </div>`;
+    } else if(isDone(os)) {
+      html += `<div class="partner small"><b>${esc(other.name)} has finished scoring this home.</b><span class="muted">Their scores appear here once you finish yours.</span></div>`;
+    } else {
+      html += `<div class="partner small muted">${esc(other.name)} hasn't finished this home yet.</div>`;
+    }
+  }
+  const n=ratedCount(s,t), total=critsFor(t).length;
+  html += `<div class="savebar"><span class="saved" id="savedNote">${esc(saveState||`${n} of ${total} scored`)}</span>
+    ${isDone(s)?`<button class="btn" data-done="0">Reopen my scores</button>`:`<button class="btn primary" data-done="1" ${n? "":"disabled"}>I'm done with this home</button>`}</div>`;
+  html += `</div>`;
+  view.innerHTML = html;
+}
+function renderRank(){
+  const ids=Object.keys(S.homes); const ppl=people();
+  const rows = ids.map(id=>{const h=S.homes[id]; const t=typeOf(h);
+    const per = ppl.map(p=>{const s=sc(id,p.slot); return {slot:p.slot, v: isDone(s)&&canSee(id,p.slot)? overall(s,t):null, done:isDone(s)};});
+    const comb = couple()? (per.every(x=>x.v!=null)? combined(id):null) : per[0].v;
+    return {id,h,per,comb,out:ruledOut(id)};
+  });
+  const ranked = rows.filter(r=>r.comb!=null && !r.out).sort((a,b)=>b.comb-a.comb);
+  const waiting = rows.filter(r=>r.comb==null && !r.out);
+  const out = rows.filter(r=>r.out);
+  let html = `<div class="stack"><p class="muted" style="margin:0">${couple()?"Combined score is the average of both of your scores. A home is ranked once you've both finished it.":"Homes are ranked once you've finished scoring them."} Scores are out of 100.</p>`;
+  if(!ranked.length) html += `<div class="card muted">Nothing ranked yet. Finish scoring a home and it will show up here.</div>`;
+  else {
+    html += `<div class="tablewrap"><table><thead><tr><th>#</th><th>Home</th>${couple()?ppl.map(p=>`<th class="num">${esc(p.name)}</th>`).join(""):""}<th class="num">${couple()?"Combined":"Score"}</th></tr></thead><tbody>`;
+    ranked.forEach((r,i)=>{
+      const gap = couple() && r.per.length===2 && Math.abs(r.per[0].v-r.per[1].v)>=15;
+      html += `<tr><td class="rank">${i+1}</td><td><a href="#" data-open="${esc(r.id)}" style="color:inherit;font-weight:600">${esc(r.h.address)}</a><div class="small muted">${esc([r.h.community,fmtPrice(r.h.price)].filter(Boolean).join(" · "))}</div>${gap?`<div class="gap-flag">You scored this one quite differently</div>`:""}<div class="bar"><i style="width:${r.comb}%"></i></div></td>
+      ${couple()?r.per.map(x=>`<td class="num">${x.v}</td>`).join(""):""}<td class="num big">${r.comb}</td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+  }
+  if(waiting.length) html += `<div class="card stack"><h3>Waiting on scores</h3>${waiting.map(r=>`<div class="row" style="justify-content:space-between"><a href="#" data-open="${esc(r.id)}" style="color:inherit">${esc(r.h.address)}</a><span class="row" style="gap:6px">${statusChips(r.id)}</span></div>`).join("")}</div>`;
+  if(out.length) html += `<div class="card stack"><h3>Ruled out</h3>${out.map(r=>{const why=[...new Set(ppl.flatMap(p=>(sc(r.id,p.slot)||{}).db||[]))]; return `<div><a href="#" data-open="${esc(r.id)}" style="color:inherit;font-weight:600">${esc(r.h.address)}</a><div class="small muted">${esc(why.join(", "))}</div></div>`;}).join("")}</div>`;
+  html += `</div>`;
+  view.innerHTML = html;
+}
+function tagPatterns(){
+  // Count likes and dislikes across finished homes the viewer is allowed to see.
+  const like={}, dis={};
+  Object.keys(S.homes).forEach(id=>people().forEach(p=>{
+    const s=sc(id,p.slot); if(!isDone(s)||!canSee(id,p.slot)) return;
+    Object.entries(s.tags||{}).forEach(([t,v])=>{ const m=v===1?like:v===-1?dis:null; if(!m) return; (m[t]=m[t]||new Set()).add(id); });
+  }));
+  const top = m => Object.entries(m).map(([t,set])=>[t,set.size]).filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]);
+  return {likes:top(like), dislikes:top(dis)};
+}
+function renderInsights(){
+  const pat=tagPatterns(); const notes=(cfg().insights||[]);
+  let html = `<div class="stack"><p class="muted" style="margin:0">As you score more homes, patterns start to show. These help us narrow the search so you spend your time on homes that fit.</p>`;
+  if(notes.length) html += `<div class="card stack"><h3>From ${esc(cfg().agentFirst||"your agent")}</h3>${notes.map(n=>`<div class="insight"><span>${esc(n)}</span></div>`).join("")}${cfg().insightsUpdated?`<span class="small muted">Updated ${esc(fmtDate(cfg().insightsUpdated))}</span>`:""}</div>`;
+  html += `<div class="card stack"><h3>What keeps winning you over</h3>${pat.likes.length? pat.likes.map(([t,n])=>`<div class="row" style="justify-content:space-between"><span>${esc(t)}</span><span class="chip good">${n} homes</span></div>`).join("") : `<span class="muted small">Nothing yet. When something earns a + in three or more homes, it shows up here.</span>`}</div>`;
+  html += `<div class="card stack"><h3>What keeps coming up as a miss</h3>${pat.dislikes.length? pat.dislikes.map(([t,n])=>`<div class="row" style="justify-content:space-between"><span>${esc(t)}</span><span class="chip bad">${n} homes</span></div>`).join("") + `<span class="small muted">If one of these is a firm no, tell ${esc(cfg().agentFirst||"your agent")} and we'll filter those homes out of your search.</span>` : `<span class="muted small">Nothing yet. When something gets a &minus; in three or more homes, it shows up here.</span>`}</div>`;
+  html += `</div>`;
+  view.innerHTML = html;
+}
+function renderSetup(){
+  const w=weights(); const ppl=people();
+  let html = `<div class="stack"><div class="card stack"><h3>How your score works</h3>
+    <p style="margin:0">Each home gets a score out of 100. You rate each item from 1 to 10, we average each section, then weight the three sections by what matters most to you.</p>
+    <div class="weights">${CATS.map(c=>`<span>${c.label}</span>${S.owner?`<input type="number" min="0" max="100" step="5" id="w_${c.id}" data-w="${c.id}" value="${w[c.id]||0}">`:`<b style="text-align:right">${w[c.id]||0}%</b>`}`).join("")}
+    <span class="total">Total</span><span class="total" id="wTotal" style="text-align:right">${CATS.reduce((a,c)=>a+(w[c.id]||0),0)}%</span></div>
+    ${couple()?`<p class="muted small" style="margin:0">Your combined score is the average of both of your scores. You won't see each other's scores for a home until you've each finished it, so neither of you sways the other.</p>`:""}
+    <p class="muted small" style="margin:0">A dealbreaker takes a home out of the rankings no matter how it scores.</p></div>`;
+  if(S.owner){
+    html += `<div class="card stack"><h3>Household setup <span class="chip red">Agent only</span></h3>
+      <div class="grid2">
+        <label class="field" for="p1"><span>Buyer 1 name</span><input type="text" id="p1" value="${esc(ppl[0]?ppl[0].name:"")}"></label>
+        <label class="field" for="p2"><span>Buyer 2 name (leave blank if buying alone)</span><input type="text" id="p2" value="${esc(ppl[1]?ppl[1].name:"")}"></label>
+        <label class="field" for="htype"><span>Main property type</span><select id="htype">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===hhType()?"selected":""}>${v}</option>`).join("")}</select></label>
+      </div>
+      <label class="field" for="dbs"><span>Dealbreakers (one per line)</span><textarea id="dbs">${esc(dealbreakers().join("\n"))}</textarea></label>
+      <div class="row"><button class="btn primary" id="saveSetup">Save setup</button><button class="btn ghost" id="resetDefaults">Use defaults for this property type</button></div>
+    </div>`;
+  }
+  html += `</div>`;
+  view.innerHTML = html;
+}
+
+// ---------- add home (agent) ----------
+function slug(s){ return String(s||"").toLowerCase().replace(/#/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+function siteUrl(h){ return ""; } /* Optional: build a link to the listing on your own website from h.mls and h.address. */
+function renderAddHome(){
+  const box=$("#addHome"); if(!box) return;
+  box.innerHTML = `<form class="card stack" id="addForm"><h3>Add a home</h3><div class="grid2">
+    <label class="field" for="a_addr"><span>Address</span><input type="text" id="a_addr" required placeholder="123 Example Street SW"></label>
+    <label class="field" for="a_comm"><span>Community</span><input type="text" id="a_comm" placeholder="Braeside"></label>
+    <label class="field" for="a_city"><span>City</span><input type="text" id="a_city" value=""></label>
+    <label class="field" for="a_price"><span>List price</span><input type="number" id="a_price" min="0" step="1000"></label>
+    <label class="field" for="a_mls"><span>MLS&reg; number</span><input type="text" id="a_mls" placeholder="A2349081"></label>
+    <label class="field" for="a_date"><span>Showing date</span><input type="date" id="a_date" value="${new Date().toLocaleDateString("en-CA")}"></label>
+    <label class="field" for="a_type"><span>Type</span><select id="a_type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===hhType()?"selected":""}>${v}</option>`).join("")}</select></label>
+  </div><div class="row"><button class="btn primary" type="submit">Add home</button><button class="btn ghost" type="button" id="cancelAdd">Cancel</button></div></form>`;
+}
+
+// ---------- events ----------
+document.addEventListener("click", async e=>{
+  const t=e.target.closest("button,a"); if(!t) return;
+  if(t.classList.contains("tab")){ S.tab=t.dataset.tab; S.open=null; saveState=""; render(); window.scrollTo(0,0); return; }
+  if(t.dataset.open){ e.preventDefault(); S.tab="homes"; S.open=t.dataset.open; saveState=""; render(); window.scrollTo(0,0); return; }
+  if(t.dataset.back){ S.open=null; render(); return; }
+  if(t.dataset.actas){ S.actAs=t.dataset.actas; saveState=""; render(); return; }
+  if(t.id==="switchMe"){ S.mySlot=null; render(); return; }
+  if(t.dataset.claim){
+    const slot=t.dataset.claim; S.mySlot=slot; ls.set("hs_slot",slot);
+    if(S.uid) writeDoc("claims/"+S.uid,{slot, at:new Date().toISOString()});
+    render(); return;
+  }
+  const hid=S.open; const slot=activeSlot();
+  if(hid && t.dataset.crit){
+    const v=Number(t.dataset.val), id=t.dataset.crit;
+    queueScore(hid,slot,b=>{ b.c=b.c||{}; if(b.c[id]===v) delete b.c[id]; else b.c[id]=v; });
+    const keep=window.scrollY; render(); window.scrollTo(0,keep); return;
+  }
+  if(hid && t.dataset.gut){ const g=t.dataset.gut; queueScore(hid,slot,b=>{ b.gut = b.gut===g?null:g; }); const keep=window.scrollY; render(); window.scrollTo(0,keep); return; }
+  if(hid && t.dataset.tag){
+    const tag=t.dataset.tag;
+    queueScore(hid,slot,b=>{ b.tags=b.tags||{}; const cur=b.tags[tag]||0; const nx=cur===0?1:cur===1?-1:0; if(nx) b.tags[tag]=nx; else delete b.tags[tag]; });
+    t.dataset.v = String((sc(hid,slot).tags||{})[tag]||0); return;
+  }
+  if(hid && t.dataset.done){ const d=t.dataset.done==="1"; queueScore(hid,slot,b=>{ b.done=d; }); const keep=window.scrollY; render(); window.scrollTo(0,keep); return; }
+  if(t.id==="addHomeBtn"){ renderAddHome(); return; }
+  if(t.id==="cancelAdd"){ $("#addHome").innerHTML=""; return; }
+  if(t.id==="saveSetup"){
+    const ppl=[{slot:"p1",name:$("#p1").value.trim()||"Buyer"}]; const n2=$("#p2").value.trim(); if(n2) ppl.push({slot:"p2",name:n2});
+    const next=Object.assign({},cfg(),{people:ppl,type:$("#htype").value,dealbreakers:$("#dbs").value.split("\n").map(x=>x.trim()).filter(Boolean)});
+    const wt={}; let sum=0; CATS.forEach(c=>{const v=Number(($("#w_"+c.id)||{}).value)||0; wt[c.id]=v; sum+=v;});
+    if(sum!==100){ alertBox(`The three weights add up to ${sum}%. Adjust them to total 100% and save again.`); return; }
+    next.weights=wt;
+    try{ await API.call("saveSetup",[TOKEN,next]); S.cfg=next; alertBox("Setup saved."); render(); }catch(e){ alertBox("Couldn't save the setup: "+(e&&e.message||"unknown error")); }
+    return;
+  }
+  if(t.id==="resetDefaults"){
+    const ty=$("#htype").value; CATS.forEach(c=>{const el=$("#w_"+c.id); if(el) el.value=DEFAULT_WEIGHTS[ty][c.id];}); $("#dbs").value=DEFAULT_DB[ty].join("\n"); updateTotal(); return;
+  }
+});
+document.addEventListener("change", e=>{
+  const t=e.target; const hid=S.open; const slot=activeSlot();
+  if(hid && t.dataset.db!=null){ const d=t.dataset.db, on=t.checked; queueScore(hid,slot,b=>{ b.db=(b.db||[]).filter(x=>x!==d); if(on) b.db.push(d); }); return; }
+});
+document.addEventListener("input", e=>{
+  const t=e.target;
+  if(t.id==="note" && S.open){ const v=t.value; queueScore(S.open,activeSlot(),b=>{ b.note=v; }); }
+  if(t.dataset && t.dataset.w) updateTotal();
+});
+function updateTotal(){ const el=$("#wTotal"); if(!el) return; const s=CATS.reduce((a,c)=>a+(Number(($("#w_"+c.id)||{}).value)||0),0); el.textContent=s+"%"; el.style.color = s===100?"":"var(--bad)"; }
+document.addEventListener("submit", async e=>{
+  if(e.target.id!=="addForm") return; e.preventDefault();
+  const h={address:$("#a_addr").value.trim(), community:$("#a_comm").value.trim(), city:$("#a_city").value.trim(), price:Number($("#a_price").value)||null, mls:$("#a_mls").value.trim().toUpperCase(), shown:$("#a_date").value, type:$("#a_type").value, addedAt:new Date().toISOString()};
+  if(!h.address) return; h.url=siteUrl(h);
+  const id = (h.mls? h.mls.toLowerCase() : slug(h.address)).slice(0,60);
+  h.id=id; try{ await API.call("addHome",[TOKEN,h]); S.homes[id]=h; $("#addHome").innerHTML=""; render(); }catch(e){ alertBox("Couldn't add that home: "+(e&&e.message||"unknown error")); }
+});
+
+// ---------- server calls ----------
+const TOKEN = (document.querySelector("main").dataset.k || "").replace(/[^A-Za-z0-9]/g,"");
+const API = {
+  call(fn, args){
+    if(typeof google!=="undefined" && google.script && google.script.run){
+      return new Promise((res,rej)=>{ google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn].apply(null,args); });
+    }
+    return MOCK.call(fn,args);
+  }
+};
+// Local preview only (no Google): sample data in memory. Add #p1, #p2 or #agent to the file URL to switch views.
+const MOCK = {
+  data:null,
+  call(fn,args){
+    if(!this.data) this.data = JSON.parse(document.getElementById("mock").textContent);
+    const role=window.__previewRole||(location.hash||"#agent").slice(1)||"agent"; const d=this.data;
+    if(fn==="getState"){
+      const agent=role==="agent"; const scores={};
+      Object.entries(d.scores).forEach(([k,s])=>{
+        if(agent||s.slot===role){scores[k]=s;return;}
+        const mine=d.scores[s.homeId+"--"+role];
+        scores[k]= mine&&mine.done ? s : {homeId:s.homeId,slot:s.slot,hidden:true,done:!!s.done,rated:Object.keys(s.c||{}).length};
+      });
+      return Promise.resolve(JSON.parse(JSON.stringify({role:agent?"agent":"buyer",slot:agent?null:role,cfg:d.cfg,homes:d.homes,scores})));
+    }
+    if(fn==="saveScore"){ d.scores[args[1]+"--"+args[2]]=JSON.parse(JSON.stringify(args[3])); return Promise.resolve({ok:true}); }
+    if(fn==="saveSetup"){ d.cfg=args[1]; return Promise.resolve(true); }
+    if(fn==="addHome"){ d.homes[args[1].id]=args[1]; return Promise.resolve(args[1].id); }
+    return Promise.reject(new Error("unknown"));
+  }
+};
+
+// ---------- boot ----------
+function applyState(st){
+  S.err=null; S.db=true; S.owner = st.role==="agent"; S.mySlot = st.slot; S.cfg = st.cfg || {};
+  S.homes = st.homes || {};
+  Object.keys(st.scores||{}).forEach(k=>{ if(!pending[k] && !inflight[k]) S.scores[k]=st.scores[k]; });
+  Object.keys(S.scores).forEach(k=>{ if(!(k in (st.scores||{})) && !pending[k]) delete S.scores[k]; });
+  S.loaded={cfg:true,homes:true,scores:true,claims:true};
+}
+let loading=false;
+function load(first){
+  if(loading) return; loading=true;
+  const t = first ? setTimeout(()=>{ if(!S.db){ S.err="This is taking longer than usual. Check your connection and reload the page."; render(); } },15000) : null;
+  API.call("getState",[TOKEN]).then(st=>{
+    clearTimeout(t); applyState(st);
+    const a=document.activeElement; if(!first && a && (a.id==="note" || (a.closest && a.closest("form")))) return;
+    const keep=window.scrollY; render(); if(!first) window.scrollTo(0,keep);
+  }).catch(e=>{ clearTimeout(t); if(first || !S.db){ S.err=(e&&e.message)||"Couldn't open the scorecard. Reload the page to try again."; render(); } })
+    .finally(()=>{ loading=false; });
+}
+render();
+if(!TOKEN && typeof google!=="undefined"){ S.err="This link is missing its personal code. Please use the full link your agent sent you."; render(); }
+else load(true);
+// Pick up the other person's scores when the page comes back into view, and every 2 minutes while open.
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && !Object.keys(pending).length) load(false); });
+setInterval(()=>{ if(document.visibilityState==="visible" && !Object.keys(pending).length) load(false); },120000);
+})();
+</script>

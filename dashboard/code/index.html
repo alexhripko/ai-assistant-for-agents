@@ -1,0 +1,447 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="hq.css">
+
+<div class="hx">
+  <nav class="hx-side" aria-label="HQ sections">
+    <div class="hx-brand">
+      <img class="hx-logo" alt="Your logo" src="logo.png">
+      <p class="hx-eyebrow">HQ</p>
+    </div>
+    <div class="hx-navlist">
+      <button type="button" class="hx-nav" data-view="home" aria-current="page">Today<span class="hx-nav-sub">Briefing · must-dos · calls</span></button>
+      <button type="button" class="hx-nav" data-view="pipeline">Pipeline<span class="hx-nav-sub">Funnel · top 10 · goals</span></button>
+      <button type="button" class="hx-nav" data-view="deals">Deals &amp; deadlines<span class="hx-nav-sub">Deal board · key dates</span></button>
+      <button type="button" class="hx-nav" data-view="listings">Listings<span class="hx-nav-sub">MLS · realtor.ca</span></button>
+      <button type="button" class="hx-nav" data-view="clients">Clients<span class="hx-nav-sub">Monday updates · client care</span></button>
+      <button type="button" class="hx-nav" data-view="marketing">Marketing<span class="hx-nav-sub">Content batch · posts</span></button>
+      <button type="button" class="hx-nav" data-view="news">Market news<span class="hx-nav-sub">Rates · Board · talking points</span></button>
+      <button type="button" class="hx-nav" data-view="team">Team &amp; inbox<span class="hx-nav-sub">Team · leads</span></button>
+      <button type="button" class="hx-nav" data-view="projects">Projects<span class="hx-nav-sub">Everything on the go</span></button>
+      <button type="button" class="hx-nav" data-view="tasks">Tasks<span class="hx-nav-sub">Your running list</span></button>
+      <button type="button" class="hx-nav" data-view="links">Quick links<span class="hx-nav-sub">CRM · MLS · Canva</span></button>
+    </div>
+    <div class="hx-side-foot">
+      <p data-draw="updated" data-source="summary" data-field="generated_at" data-row="0">—</p>
+      <p>Your Brokerage</p>
+    </div>
+  </nav>
+
+  <main class="hx-main">
+    <section class="hx-view" id="home" aria-label="Today">
+      <header class="hx-topbar" id="today">
+        <div class="hx-topbar-l">
+          <p class="hx-eyebrow"><span data-draw="day" data-source="summary" data-field="day_label" data-row="0">—</span> · <span data-draw="where" data-source="summary" data-field="where" data-row="0">—</span></p>
+          <h1 class="hx-title" id="hx-greeting">Good morning</h1>
+          <p class="hx-one-line" id="one-thing"><span class="hx-eyebrow">My ONE Thing</span> Grow the business and revenue while staying present at home. 6 to 9 PM belongs to family.</p>
+        </div>
+        <div class="hx-topbar-r" id="hq-search">
+          <input type="search" id="hq-q" class="hx-search" placeholder="Search deals, tasks, projects, vendors" aria-label="Search HQ" autocomplete="off">
+          <a class="hx-btn" href="https://app.followupboss.com/" target="_blank" rel="noopener">Open CRM</a>
+          <div class="hx-search-results" data-draw="search" role="listbox" aria-label="Search results"></div>
+        </div>
+      </header>
+
+      <section class="hx-card hx-next" id="next" aria-label="Do this next" aria-live="polite">
+        <div class="hx-next-in" data-draw="next"></div>
+      </section>
+
+      <div class="hx-kpis" id="kpis">
+        <button type="button" class="hx-kpi" data-go="home#waiting"><span class="hx-kpi-n" data-draw="kpi" data-k="waiting" data-source="today_kpis" data-field="n" data-where="k=waiting">—</span><span class="hx-kpi-l">Waiting on you</span><span class="hx-kpi-m" data-draw="kpi-m" data-k="waiting"></span></button>
+        <button type="button" class="hx-kpi" data-go="home#calls"><span class="hx-kpi-n" data-draw="kpi" data-k="calls" data-source="today_kpis" data-field="n" data-where="k=calls">—</span><span class="hx-kpi-l">Reach out today</span><span class="hx-kpi-m" data-draw="kpi-m" data-k="calls"></span></button>
+        <button type="button" class="hx-kpi" data-go="home#deadlines"><span class="hx-kpi-n" data-draw="kpi" data-k="deadlines" data-source="today_kpis" data-field="n" data-where="k=deadlines">—</span><span class="hx-kpi-l">Deadlines this week</span><span class="hx-kpi-m" data-draw="kpi-m" data-k="deadlines"></span></button>
+        <button type="button" class="hx-kpi" data-go="team#leads"><span class="hx-kpi-n" data-draw="kpi" data-k="leads" data-source="today_kpis" data-field="n" data-where="k=leads">—</span><span class="hx-kpi-l">New leads</span><span class="hx-kpi-m" data-draw="kpi-m" data-k="leads"></span></button>
+      </div>
+
+      <div class="hx-split">
+        <div class="hx-col">
+          <section class="hx-card hx-bl" id="bottom-line" aria-label="Bottom line">
+            <p class="hx-eyebrow">Bottom line</p>
+            <ul class="hx-bottom" data-draw="bottom_line" data-source="bottom_line"></ul>
+          </section>
+          <section class="hx-card" id="waiting">
+            <div class="hx-card-head"><h2>Waiting on you</h2><p class="hx-sub">Drafted or lined up for you. Nothing goes to a client until you send it.</p></div>
+            <ul class="hx-wait" data-draw="waiting" data-source="waiting"></ul>
+            <div data-draw="waiting-projects" data-source="projects"></div>
+          </section>
+        </div>
+        <div class="hx-col">
+          <section class="hx-card" id="deadlines">
+            <div class="hx-card-head"><h2>Deadlines</h2><p class="hx-sub">Conditions, possessions and decisions · next 10 days</p></div>
+            <ul class="hx-dl" data-draw="deadlines" data-source="deadlines"></ul>
+            <button type="button" class="hx-textlink" data-go="deals">See every deal</button>
+          </section>
+          <section id="schedule" class="hx-card">
+            <div class="hx-card-head"><h2>Today's calendar</h2><p class="hx-sub">From Google Calendar, refreshed each morning.</p></div>
+            <ul class="hx-timeline" data-draw="schedule" data-source="schedule"></ul>
+          </section>
+        </div>
+      </div>
+
+      <section id="briefing" class="hx-card hx-brief" aria-label="Today's briefing">
+        <details class="hx-brief-box" id="hx-brief-details">
+          <summary><span class="hx-eyebrow">Morning briefing</span><span class="hx-brief-title">Today's briefing</span><span class="hx-sub">The full read, when you want it</span><span class="hx-brief-toggle" aria-hidden="true"></span></summary>
+          <div class="hx-brief-body" data-draw="briefing" data-source="summary" data-field="briefing" data-row="0"></div>
+        </details>
+      </section>
+
+      <section id="musts" class="hx-card hx-musts" aria-label="Must-dos">
+        <div class="hx-musts-grid">
+          <div class="hx-must-col" id="must-week">
+            <p class="hx-eyebrow"><span data-draw="week-of">—</span></p>
+            <h2>What needs to get done this week?</h2>
+            <p class="hx-sub hx-must-monday" id="must-monday" hidden>It's Monday. Set the week before the day takes over.</p>
+            <form class="hx-must-add" data-scope="week"><input type="text" class="hx-must-input" aria-label="Add a must-do for this week" placeholder="Add something for this week" maxlength="200" autocomplete="off"><button type="submit" class="hx-out is-on">Add</button></form>
+            <ul class="hx-todo-list hx-must-list" data-draw="must-week"></ul>
+            <p class="hx-must-count" data-draw="must-week-count">—</p>
+          </div>
+          <div class="hx-must-col" id="must-today">
+            <p class="hx-eyebrow"><span data-draw="today-of">—</span></p>
+            <h2>What needs to get done today?</h2>
+            <form class="hx-must-add" data-scope="today"><input type="text" class="hx-must-input" aria-label="Add a must-do for today" placeholder="Add something for today" maxlength="200" autocomplete="off"><button type="submit" class="hx-out is-on">Add</button></form>
+            <ul class="hx-todo-list hx-must-list" data-draw="must-today"></ul>
+            <p class="hx-must-count" data-draw="must-today-count">—</p>
+            <div class="hx-todos" id="suggested">
+              <h3>Claude suggests</h3>
+              <ol class="hx-actions" data-draw="actions" data-source="actions"></ol>
+            </div>
+          </div>
+        </div>
+        <p class="hx-sub">Tick things off as you go, or tell Claude "done with ..." in any chat. Anything unfinished carries over to tomorrow, and the week's list carries into next week.</p>
+      </section>
+
+      <div class="hx-split">
+        <div class="hx-col">
+          <section id="calls" class="hx-card hx-calls">
+            <div class="hx-calls-head">
+              <div class="hx-card-head"><p class="hx-eyebrow">Prospecting Coach</p><h2>Who to call</h2><p class="hx-sub" data-draw="calls-date">—</p></div>
+              <p class="hx-calls-progress" data-draw="calls-progress">—</p>
+            </div>
+            <ol class="hx-calllist" data-draw="calls" data-source="calls"></ol>
+            <p class="hx-sub" id="ticks-off" hidden>Check-offs save when you open HQ signed in to Claude. Here the list is read only.</p>
+            <p class="hx-sub">Tap how each one went (talked, message, no answer, text, email or skip), add a note, then tap Done to tuck it away. They come back when their call rhythm says it's time. At end of day Claude turns your taps and notes into CRM call logs and notes, after your OK.</p>
+          </section>
+        </div>
+        <div class="hx-col">
+          <section id="todos" class="hx-card">
+            <div class="hx-card-head"><p class="hx-eyebrow">Task calendar, CRM and client steps</p><h2>Today's to-dos</h2></div>
+            <ul class="hx-todo-list" data-draw="todos" data-source="todos"></ul>
+          </section>
+          <section id="dump" class="hx-card hx-dump" aria-labelledby="dump-h">
+            <div class="hx-card-head"><p class="hx-eyebrow">End of day</p><h2 id="dump-h">Brain dump</h2><p class="hx-sub" id="dump-date" data-draw="dump-date">—</p></div>
+            <label class="hx-sub" for="dump-text">Who did you call, text or see today, and what did you promise them? Tap the mic on your keyboard and just talk.</label>
+            <textarea id="dump-text" class="hx-dump-text" rows="6" placeholder="e.g. Texted Mike Chen, thinking of selling in spring, send him a CMA next week. Called the Patels, all good, loving the house."></textarea>
+            <div class="hx-dump-row">
+              <button type="button" id="dump-save" class="hx-out is-on">Save for Claude</button>
+              <span id="dump-status" class="hx-saved" role="status"></span>
+            </div>
+            <p class="hx-sub">Claude logs it in CRM and sets the to-dos the next time it runs (usually the morning briefing). Nothing goes into CRM until you OK it.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="hx-view" id="pipeline" aria-label="Pipeline" hidden>
+      <header class="hx-pagehead"><h1 class="hx-title">Pipeline</h1><p class="hx-sub">Your numbers, the Q4 funnel and the people who matter most right now. The deal board shows homes and dates; this shows people and momentum.</p></header>
+      <section id="stats" aria-label="My stats">
+        <div class="hx-tiles" data-draw="stats" data-source="stats"></div>
+      </section>
+      <section id="funnel" class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Q4 prospecting</p><h2>Pipeline funnel</h2><p class="hx-sub">Every conversation feeds the next stage. Bars fill toward the target where there is one.</p></div>
+        <div class="hx-funnel" data-draw="funnel" data-source="funnel"></div>
+        <p class="hx-sub" id="funnel-empty" hidden>Nothing logged yet. Tell Claude "log a conversation with…", "appointment booked with…", "firm: [address]" or "closed: [address]" and it counts here.</p>
+      </section>
+      <section id="top10" class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Who matters most right now</p><h2>Top 10 clients</h2><p class="hx-sub">Updated weekly in the Friday review.</p></div>
+        <div class="hx-tablewrap" id="top10-table">
+          <table class="hx-table ink" data-source="top10" data-row-key="name">
+            <thead><tr><th data-field="rank">#</th><th data-field="name">Client</th><th data-field="type">Type</th><th data-field="status">Where it stands</th><th data-field="next_step">Next step</th></tr></thead>
+            <tbody data-draw="top10"></tbody>
+          </table>
+        </div>
+        <p class="hx-sub" id="top10-empty" hidden>Your list isn't in yet. Send Claude your top 10 and it shows here.</p>
+      </section>
+      <section id="goals" class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Q4 2026</p><h2>Goals</h2></div>
+        <ul data-draw="goals" data-source="goals"></ul>
+      </section>
+    </section>
+
+    <section class="hx-view" id="deals" aria-label="Deals and deadlines" hidden>
+      <header class="hx-pagehead"><h1 class="hx-title">Deals &amp; deadlines</h1><p class="hx-sub">Every listing, buyer and deal from the Deal Tracker and CRM, with the dates that can't slip. Claude reads the deal tracker each morning.</p></header>
+      <div class="hx-kpis">
+        <div class="hx-kpi is-static"><span class="hx-kpi-n" data-draw="lane-n" data-stage="listed" data-source="deal_counts" data-field="count" data-where="stage=listed">—</span><span class="hx-kpi-l">Active listings</span></div>
+        <div class="hx-kpi is-static"><span class="hx-kpi-n" data-draw="lane-n" data-stage="looking" data-source="deal_counts" data-field="count" data-where="stage=looking">—</span><span class="hx-kpi-l">Buyers looking</span></div>
+        <div class="hx-kpi is-static is-hot"><span class="hx-kpi-n" data-draw="lane-n" data-stage="conditional" data-source="deal_counts" data-field="count" data-where="stage=conditional">—</span><span class="hx-kpi-l">Conditional</span></div>
+        <div class="hx-kpi is-static"><span class="hx-kpi-n" data-draw="lane-n" data-stage="firm" data-source="deal_counts" data-field="count" data-where="stage=firm">—</span><span class="hx-kpi-l">Firm, heading to possession</span></div>
+      </div>
+      <div class="hx-split">
+        <div class="hx-col">
+          <section id="key-dates" class="hx-card">
+            <div class="hx-card-head"><h2>Key dates</h2><p class="hx-sub">Conditions, possessions and decisions · next 10 days</p></div>
+            <ul class="hx-dl" data-draw="deadlines" data-source="deadlines"></ul>
+          </section>
+        </div>
+        <div class="hx-col">
+          <section id="coming" class="hx-card">
+            <div class="hx-card-head"><h2>What's coming next</h2><p class="hx-sub">Next 7 to 10 days</p></div>
+            <ul class="hx-up" data-draw="upcoming" data-source="upcoming"></ul>
+          </section>
+        </div>
+      </div>
+      <section id="deal-board" class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Deal board</p><h2>Where every deal stands</h2><p class="hx-sub">Refreshed every morning. Swipe sideways on a phone.</p></div>
+        <div class="hx-board">
+          <div class="hx-lane" id="lane-prep">
+            <div class="hx-lane-head"><h3>Getting ready</h3><span class="hx-lane-n" data-draw="lane-n" data-stage="prep" data-source="deal_counts" data-field="count" data-where="stage=prep">—</span></div>
+            <p class="hx-lane-sub">Signed or prepping to list or buy</p>
+            <ul class="hx-lane-list" data-draw="lane" data-stage="prep" data-source="deals"></ul>
+          </div>
+          <div class="hx-lane" id="lane-listed">
+            <div class="hx-lane-head"><h3>Listed</h3><span class="hx-lane-n" data-draw="lane-n" data-stage="listed" data-source="deal_counts" data-field="count" data-where="stage=listed">—</span></div>
+            <p class="hx-lane-sub">Active listings</p>
+            <ul class="hx-lane-list" data-draw="lane" data-stage="listed" data-source="deals"></ul>
+          </div>
+          <div class="hx-lane" id="lane-looking">
+            <div class="hx-lane-head"><h3>Buyers looking</h3><span class="hx-lane-n" data-draw="lane-n" data-stage="looking" data-source="deal_counts" data-field="count" data-where="stage=looking">—</span></div>
+            <p class="hx-lane-sub">Active buyers out looking</p>
+            <ul class="hx-lane-list" data-draw="lane" data-stage="looking" data-source="deals"></ul>
+          </div>
+          <div class="hx-lane is-live" id="lane-conditional">
+            <div class="hx-lane-head"><h3>Conditional</h3><span class="hx-lane-n" data-draw="lane-n" data-stage="conditional" data-source="deal_counts" data-field="count" data-where="stage=conditional">—</span></div>
+            <p class="hx-lane-sub">Waiting on conditions</p>
+            <ul class="hx-lane-list" data-draw="lane" data-stage="conditional" data-source="deals"></ul>
+          </div>
+          <div class="hx-lane is-live" id="lane-firm">
+            <div class="hx-lane-head"><h3>Firm</h3><span class="hx-lane-n" data-draw="lane-n" data-stage="firm" data-source="deal_counts" data-field="count" data-where="stage=firm">—</span></div>
+            <p class="hx-lane-sub">Heading to possession</p>
+            <ul class="hx-lane-list" data-draw="lane" data-stage="firm" data-source="deals"></ul>
+          </div>
+          <div class="hx-lane" id="lane-closed">
+            <div class="hx-lane-head"><h3>Closed</h3><span class="hx-lane-n" data-draw="lane-n" data-stage="closed" data-source="deal_counts" data-field="count" data-where="stage=closed">—</span></div>
+            <p class="hx-lane-sub">Possessed this quarter</p>
+            <ul class="hx-lane-list" data-draw="lane" data-stage="closed" data-source="deals"></ul>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="hx-view" id="listings" aria-label="Listings" hidden>
+      <header class="hx-pagehead"><h1 class="hx-title">Listings</h1><p class="hx-sub">Every listing from sign-up to sold: how buyers are finding it, open houses and the Local market around it. Pipeline shows people; this shows homes.</p></header>
+      <div class="hx-kpis">
+        <div class="hx-kpi is-static"><span class="hx-kpi-n" data-draw="lane-n" data-stage="listed" data-source="deal_counts" data-field="count" data-where="stage=listed">—</span><span class="hx-kpi-l">Active listings</span><span class="hx-kpi-m">On the deal board</span></div>
+        <div class="hx-kpi is-static"><span class="hx-kpi-n" data-draw="lkpi" data-k="searches" data-source="listing_kpis" data-field="n" data-where="k=searches">—</span><span class="hx-kpi-l">Buyer searches they show in</span><span class="hx-kpi-m">MLS client portals</span></div>
+        <div class="hx-kpi is-static"><span class="hx-kpi-n" data-draw="lkpi" data-k="favs" data-source="listing_kpis" data-field="n" data-where="k=favs">—</span><span class="hx-kpi-l">Buyer favourites</span><span class="hx-kpi-m">MLS, all listings</span></div>
+        <div class="hx-kpi is-static"><span class="hx-kpi-n" data-draw="lkpi" data-k="views" data-source="listing_kpis" data-field="n" data-where="k=views">—</span><span class="hx-kpi-l">realtor.ca views, 7 days</span><span class="hx-kpi-m">From the Monday seller updates</span></div>
+      </div>
+      <section id="open-houses" class="hx-card">
+        <div class="hx-card-head"><h2>Upcoming open houses</h2><p class="hx-sub">Each one gets its own marketing checklist. Tell Claude "open house at [address] on [date]" and it lands here.</p></div>
+        <div class="hx-cards" data-draw="open_houses" data-source="open_houses"></div>
+      </section>
+      <section id="listing-pulse" class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Your listings</p><h2>Listing pulse</h2><p class="hx-sub">realtor.ca views in the last 7 days. The tick marks the week before.</p></div>
+        <div class="hx-chart" data-draw="listings" data-source="listing_pulse"></div>
+        <div class="hx-mw" id="hit-counters">
+          <h3>MLS hit counters</h3>
+          <p class="hx-sub" data-draw="hit_counters_note">—</p>
+          <div class="hx-tablewrap" data-draw="hit_counters" data-source="hit_counters"></div>
+        </div>
+      </section>
+      <section id="market-types" class="hx-card">
+        <div class="hx-card-head"><h2>Local market by property type</h2><p class="hx-sub">From the latest board monthly stats · a running reference for pricing talks with every seller.</p></div>
+        <div class="hx-tablewrap">
+          <table class="hx-table ink" data-source="market_types" data-row-key="type">
+            <thead><tr><th data-field="type">Property type</th><th data-field="change" class="num">Benchmark vs last year</th><th data-field="months" class="num">Months of supply</th><th data-field="note">What it means</th></tr></thead>
+            <tbody data-draw="market-types"></tbody>
+          </table>
+        </div>
+        <button type="button" class="hx-textlink" data-go="news">More in Market news</button>
+      </section>
+    </section>
+
+    <section class="hx-view" id="clients" aria-label="Clients" hidden>
+      <header class="hx-pagehead"><h1 class="hx-title">Clients</h1><p class="hx-sub">Monday updates for every seller and buyer, and everything that keeps clients for life. Client records stay in CRM.</p></header>
+      <section id="client-updates" class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Mondays come first</p><h2>Client updates</h2><p class="hx-sub">Every seller gets their weekly update. Every active buyer gets a market touch-base.</p></div>
+        <div class="hx-clients" data-draw="clients" data-source="clients"></div>
+        <p class="hx-sub" id="clients-off" hidden>Client updates show here on Mondays.</p>
+      </section>
+      <section id="care" class="hx-card">
+        <div class="hx-card-head"><h2>Client care</h2><p class="hx-sub">Touch points, after-close care and the trades you trust. your team run most of it.</p></div>
+        <div class="hx-tabs" role="tablist" aria-label="Client care">
+          <button type="button" class="hx-tab" role="tab" data-panel="care-touches" aria-selected="true">Touch points</button>
+          <button type="button" class="hx-tab" role="tab" data-panel="care-after" aria-selected="false">After-close care</button>
+          <button type="button" class="hx-tab" role="tab" data-panel="care-trades" aria-selected="false">Trusted trades</button>
+        </div>
+        <div class="hx-panel" id="care-touches" role="tabpanel">
+          <p class="hx-sub">Birthdays, home anniversaries and check-ins this week.</p>
+          <ul class="hx-list" data-draw="touches" data-source="touches"></ul>
+        </div>
+        <div class="hx-panel" id="care-after" role="tabpanel" hidden>
+          <p class="hx-sub">Recently possessed. The rhythm: a check-in the first week, the six-month text, then the home anniversary card every year (team).</p>
+          <div class="hx-cards" data-draw="aftercare" data-source="deals"></div>
+        </div>
+        <div class="hx-panel" id="care-trades" role="tabpanel" hidden>
+          <div class="hx-head-row">
+            <p class="hx-sub">The A-list from your preferred vendor list, ready to hand buyers at closing. Names marked "To confirm" came from one old template.</p>
+            <button type="button" class="hx-btn" id="trades-copy">Copy the list for an email</button>
+          </div>
+          <div class="hx-vendors" data-draw="vendors" data-source="vendors"></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="hx-view" id="marketing" aria-label="Marketing" hidden>
+      <header class="hx-pagehead"><h1 class="hx-title">Marketing</h1><p class="hx-sub">The weekly content batch (Instagram, LinkedIn, YouTube) and the marketing projects on the go. Claude drafts; nothing posts without you.</p></header>
+      <section id="content" class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">This week</p><h2>Content calendar</h2></div>
+        <div class="hx-week" data-draw="content" data-source="content"></div>
+      </section>
+      <section id="mkt-projects" class="hx-card">
+        <div class="hx-card-head"><h2>Marketing projects</h2><p class="hx-sub">From the Projects tab.</p></div>
+        <div class="hx-cards" data-draw="mkt-projects" data-source="projects"></div>
+      </section>
+    </section>
+
+    <section class="hx-view nw" id="news" aria-label="Real estate news and updates" hidden>
+      <section class="hx-head nw-hero">
+        <p class="hx-eyebrow">Rates, Local market and economy</p>
+        <h2 class="hx-title" data-draw="nw-headline" data-source="news">—</h2>
+        <p class="hx-lede" data-draw="nw-lede" data-source="news"></p>
+        <div class="nw-asof" data-draw="nw-asof" data-source="news"></div>
+      </section>
+
+      <div class="hx-grid">
+        <section class="hx-card">
+          <div class="hx-card-head"><p class="hx-eyebrow">The short version</p><h2>What this all means</h2><p class="hx-sub">In plain English, no jargon.</p></div>
+          <ul class="nw-plain" data-draw="nw-plain" data-source="news"></ul>
+        </section>
+        <section class="hx-card hx-focus">
+          <div class="hx-card-head"><p class="hx-eyebrow">For your client calls</p><h2>What I can say to my clients</h2><p class="hx-sub">Lines you can use as is on a call or in an email.</p></div>
+          <div class="nw-say" data-draw="nw-say" data-source="news"></div>
+        </section>
+      </div>
+
+      <div class="nw-tiles" data-draw="nw-rates-tiles" data-source="news"></div>
+
+      <div class="hx-grid">
+        <section class="hx-card">
+          <div class="hx-card-head"><p class="hx-eyebrow">Today's best rates</p><h2>What clients can get</h2><p class="hx-sub" data-draw="nw-best-src" data-source="news"></p></div>
+          <div class="nw-rates" data-draw="nw-best" data-source="news"></div>
+        </section>
+        <section class="hx-card">
+          <div class="hx-card-head"><p class="hx-eyebrow">Payment check</p><h2>What a hike costs</h2><p class="hx-sub">25-year amortization, monthly payments, semi-annual compounding. Scenarios, not offers.</p></div>
+          <label class="nw-calc">Mortgage $ <input type="number" class="hx-note" id="nw-amt" value="600000" step="25000" min="50000" aria-label="Mortgage amount"></label>
+          <div class="nw-pay" data-draw="nw-pay" data-source="news"></div>
+        </section>
+      </div>
+
+      <section class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Bank of Canada</p><h2>Rate decisions</h2></div>
+        <ol class="nw-tl" data-draw="nw-timeline" data-source="news"></ol>
+      </section>
+
+      <section class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Prime outlook</p><h2>Where prime could go by June</h2><p class="hx-sub">Scenarios from published bank forecasts, assuming lenders pass changes through.</p></div>
+        <div class="nw-chart" data-draw="nw-prime" data-source="news"></div>
+        <div class="nw-legend"><span style="--sw: var(--nw-c0)">Low (TD-based)</span><span style="--sw: var(--nw-c1)">Central case</span><span style="--sw: var(--nw-c2)">High (Scotia-based)</span></div>
+      </section>
+
+      <section class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Board, latest month</p><h2>Local market</h2><p class="hx-sub" data-draw="nw-cal-sub" data-source="news">Change vs the same month last year.</p></div>
+        <div class="nw-tiles" data-draw="nw-local" data-source="news"></div>
+        <div class="nw-chart" data-draw="nw-types" data-source="news"></div>
+      </section>
+
+      <div class="hx-grid">
+        <section class="hx-card">
+          <div class="hx-card-head"><p class="hx-eyebrow">Economy</p><h2>What could move the market</h2></div>
+          <ul class="hx-list" data-draw="nw-economy" data-source="news"></ul>
+        </section>
+        <section class="hx-card">
+          <div class="hx-card-head"><p class="hx-eyebrow">Going deeper</p><h2>More talking points</h2><p class="hx-sub">The numbers behind the lines above.</p></div>
+          <div class="nw-points" data-draw="nw-points" data-source="news"></div>
+        </section>
+      </div>
+
+      <div class="hx-grid">
+        <section class="hx-card">
+          <div class="hx-card-head"><p class="hx-eyebrow">Headlines</p><h2>What happened</h2></div>
+          <ul class="hx-list" data-draw="nw-headlines" data-source="news"></ul>
+        </section>
+        <section class="hx-card">
+          <div class="hx-card-head"><p class="hx-eyebrow">On the radar</p><h2>Coming up</h2></div>
+          <ul class="hx-list" data-draw="nw-upcoming" data-source="news"></ul>
+          <p class="hx-sub" data-draw="nw-sources" data-source="news"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="hx-view" id="team" aria-label="Team and inbox" hidden>
+      <header class="hx-pagehead"><h1 class="hx-title">Team &amp; inbox</h1><p class="hx-sub">What your team are carrying, new leads and the emails that need you.</p></header>
+      <section id="leads" class="hx-card">
+        <div class="hx-card-head"><h2>New leads</h2><p class="hx-sub">realtor.ca and referral leads since yesterday, scored by the morning briefing.</p></div>
+        <div class="hx-cards" data-draw="leads" data-source="leads"></div>
+      </section>
+      <section id="delegation" class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Delegation</p><h2>your team</h2></div>
+        <div class="hx-tablewrap">
+          <table class="hx-table ink" data-source="team" data-row-key="task">
+            <thead><tr><th data-field="task">Task</th><th data-field="owner">Who</th><th data-field="status">Status</th></tr></thead>
+            <tbody data-draw="team"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="emails" class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Inbox</p><h2>Emails needing you</h2></div>
+        <ul class="hx-list" data-draw="emails" data-source="emails"></ul>
+      </section>
+    </section>
+
+    <section class="hx-view" id="projects" aria-label="Projects" hidden>
+      <section id="projects-card" class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Keeping tabs</p><h2>Projects</h2><p class="hx-sub">Everything on the go, grouped by who moves it next. Claude refreshes this each morning from the project folders and your task list.</p></div>
+        <div class="hx-proj" data-draw="projects" data-source="projects"></div>
+      </section>
+      <section id="areas" aria-label="Where the numbers come from">
+        <h2 class="hx-section-title">Your systems</h2>
+        <div class="hx-areas" data-draw="feeds" data-source="feeds"></div>
+      </section>
+    </section>
+
+    <section class="hx-view" id="tasks" aria-label="Tasks" hidden>
+      <section id="tasks-card" class="hx-card">
+        <div class="hx-card-head"><p class="hx-eyebrow">Free-time list</p><h2>Your task list</h2><p class="hx-sub">Everything open on your running list, by topic. Tick what you finish and Claude checks it off in your list the next morning. Client tasks stay in CRM.</p></div>
+        <div class="hx-task-tools">
+          <input type="search" id="task-filter" class="hx-note" placeholder="Filter tasks (e.g. CRM, listing, video)" aria-label="Filter tasks">
+          <p class="hx-sub" id="task-count" aria-live="polite"></p>
+        </div>
+        <div class="hx-tasks" data-draw="tasks" data-source="tasks"></div>
+      </section>
+    </section>
+
+    <section class="hx-view" id="links" aria-label="Quick links" hidden>
+      <header class="hx-pagehead"><h1 class="hx-title">Quick links</h1><p class="hx-sub">The sites the team works in every day. Each opens in a new tab.</p></header>
+      <div class="hx-cards hx-links">
+        <a class="hx-mini hx-link" href="https://app.followupboss.com/" target="_blank" rel="noopener"><small>CRM</small><b>Follow Up Boss</b><p>Every client and lead, calls, notes and tasks.</p></a>
+        <a class="hx-mini hx-link" href="https://example.com/your-mls" target="_blank" rel="noopener"><small>MLS</small><b>MLS</b><p>Searches, CMAs, My Listings and hit counters.</p></a>
+        <a class="hx-mini hx-link" href="https://member.realtor.ca/" target="_blank" rel="noopener"><small>Listings</small><b>realtor.ca member</b><p>Listing views for the Monday seller updates.</p></a>
+        <a class="hx-mini hx-link" href="https://example.com/your-board-stats" target="_blank" rel="noopener"><small>Market stats</small><b>Board stats</b><p>Daily Housing Summary and the Self Serve Stats Table.</p></a>
+        <a class="hx-mini hx-link" href="https://docs.google.com/spreadsheets/" target="_blank" rel="noopener"><small>Team</small><b>Team board</b><p>Hand-offs to your team.</p></a>
+        <a class="hx-mini hx-link" href="https://mail.google.com/mail/u/0/#drafts" target="_blank" rel="noopener"><small>Email</small><b>Gmail drafts</b><p>Seller updates and replies Claude drafted for you.</p></a>
+        <a class="hx-mini hx-link" href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener"><small>Calendar</small><b>Google Calendar</b><p>Showings, appointments and the task calendar.</p></a>
+        <a class="hx-mini hx-link" href="https://drive.google.com/drive/u/0/my-drive" target="_blank" rel="noopener"><small>Files</small><b>Google Drive</b><p>Seller folders, templates and the shared drive.</p></a>
+        <a class="hx-mini hx-link" href="https://www.canva.com/" target="_blank" rel="noopener"><small>Design</small><b>Canva</b><p>Your brand kit.</p></a>
+        <a class="hx-mini hx-link" href="https://app.metricool.com/" target="_blank" rel="noopener"><small>Social</small><b>Metricool</b><p>Scheduling and the Tuesday social report.</p></a>
+              </div>
+    </section>
+  </main>
+</div>
+
+<script src="hq-core.js"></script>
+<script src="hq-draw.js"></script>
+<script src="hq-news.js"></script>
+<script src="hq-more.js"></script>
+<script src="hq-focus.js"></script>

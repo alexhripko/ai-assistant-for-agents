@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Change the colours and fonts below to match your brand. */
+  :root {
+    --red: #e53329;        /* accent: the top rule and the "your home" mark */
+    --red-text: #c4261c;   /* red-text: small red words */
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #e7e7e7;
+    --up: #1d6b46;
+    --down: #b8142c;
+    --serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+    --sans: Jost, "Futura PT", Futura, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { width: 640px; font-family: var(--sans); font-weight: 300; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .card { padding: 36px 44px 26px; }
+  .serif { font-family: var(--serif); font-weight: 500; font-feature-settings: "lnum" 1, "onum" 0; }
+
+  /* Masthead */
+  .brand { display: flex; align-items: center; justify-content: space-between; }
+  .brand img { height: 32px; }
+  .brand img.teamlogo { height: 52px; }
+  .rule { height: 2px; background: var(--red); margin: 18px 0 26px; }
+
+  .eyebrow { font-size: 10px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase; color: var(--red-text); }
+  h1 { font-family: var(--serif); font-weight: 500; font-feature-settings: "lnum" 1, "onum" 0; font-size: 40px; line-height: 1.05; margin: 8px 0 8px; }
+  .meta { font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+  .meta b { color: var(--ink); font-weight: 400; }
+  .meta .sep { font-style: normal; color: var(--red); padding: 0 .5em; }
+
+  /* Headline numbers: open, divided by hairlines */
+  .hero { display: grid; margin: 30px 0 34px; }
+  .stat { padding: 2px 22px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat .l { font-size: 9px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .stat .n { font-family: var(--serif); font-weight: 500; font-feature-settings: "lnum" 1, "onum" 0; font-size: 58px; line-height: 1; margin: 10px 0 8px; }
+
+  /* Change since last week: only the arrow carries colour */
+  .chg { display: inline-block; font-size: 12px; font-weight: 400; letter-spacing: .02em; color: var(--muted); white-space: nowrap; }
+  .chg b { font-weight: 500; margin-right: 1px; font-variant-numeric: lining-nums tabular-nums; }
+  .chg i { font-style: normal; font-size: 9px; position: relative; top: -1px; margin-right: 5px; }
+  .chg.up b { color: var(--up); }
+  .chg.down b { color: var(--down); }
+
+  /* Section titles */
+  h2 { font-size: 10px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase; margin-bottom: 0; display: flex; align-items: center; gap: 14px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* Buyer interest grid: hairline rows and columns, no box */
+  .grid { display: grid; margin: 14px 0 0; border-top: 1px solid var(--ink); }
+  .cell { padding: 14px 14px 14px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cell.c0 { border-left: 0; padding-left: 0; }
+  .cell .src { font-size: 8px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .cell .n { font-family: var(--serif); font-weight: 500; font-feature-settings: "lnum" 1, "onum" 0; font-size: 31px; line-height: 1; margin: 8px 0 5px; }
+  .cell .l { font-size: 11px; line-height: 1.35; margin-bottom: 6px; }
+  .gnote { font-size: 9.5px; color: var(--muted); margin: 9px 0 34px; letter-spacing: .02em; }
+
+  /* Where you sit: a fine line, hollow comps, one red mark */
+  .scale { position: relative; height: 84px; margin: 22px 46px 6px; }
+  .track { position: absolute; left: 0; right: 0; top: 40px; height: 1px; background: #9a9a9a; }
+  .pt { position: absolute; top: 0; transform: translateX(-50%); text-align: center; width: 96px; }
+  .pt .p { position: absolute; top: 14px; left: 0; right: 0; font-size: 10px; letter-spacing: .04em; color: var(--muted); }
+  .pt .dot { width: 8px; height: 8px; border-radius: 50%; margin: 36.5px auto 0; background: #fff; border: 1px solid var(--ink); }
+  .pt .t { font-size: 8px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 9px; }
+  .pt.sold .dot { background: var(--ink); }
+  .pt.you { z-index: 2; }
+  .pt.you .p { top: 2px; font-family: var(--serif); font-weight: 500; font-feature-settings: "lnum" 1, "onum" 0; font-size: 21px; letter-spacing: 0; color: var(--ink); }
+  .pt.you .dot { width: 12px; height: 12px; margin-top: 34.5px; background: var(--red); border: 0; }
+  .pt.you .t { color: var(--red-text); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 10px; }
+  td { padding: 10px 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+  tr:first-child td { border-top-color: var(--ink); }
+  tr:last-child td { border-bottom: 1px solid var(--line); }
+  td:first-child { font-weight: 400; padding-left: 0; }
+  td:last-child { padding-right: 0; }
+  td.num { text-align: right; white-space: nowrap; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; font-size: 7.5px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; padding: 3px 7px 2px; border: 1px solid #8a8a8a; color: var(--ink); }
+  .tag.s { background: var(--ink); border-color: var(--ink); color: #fff; }
+  td.note { color: var(--muted); }
+
+  .foot { display: flex; justify-content: space-between; margin-top: 28px; font-size: 9px; color: var(--muted); letter-spacing: .04em; }
+  .sample { position: absolute; top: 14px; right: 200px; font-size: 9px; font-weight: 500; letter-spacing: .24em; color: var(--red-text); border: 1px solid var(--red-text); padding: 4px 9px 3px; }
+</style>
+</head>
+<body>
+<div class="card" style="position:relative">
+  {{SAMPLE}}
+  <div class="brand">
+    {{TEAMLOGO}}
+    {{LOGO}}
+  </div>
+  <div class="rule"></div>
+
+  <div class="eyebrow">Weekly listing report</div>
+  <h1>{{ADDRESS}}</h1>
+  <div class="meta">{{META}}</div>
+
+  {{HERO}}
+  {{ONLINE}}
+  {{MARKET}}
+
+  <div class="foot">
+    <span>Sources: ShowingTime, MLS, Realtor.ca, 3D tour</span>
+    <span>Prepared by {{AGENT}}</span>
+  </div>
+</div>
+<script>document.body.setAttribute("data-h", Math.ceil(document.querySelector(".card").getBoundingClientRect().height));</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "summary": [{"date": "2026-12-14", "day_label": "Monday, December 14", "where": "In the office", "headline": "Client update day: 4 seller updates are drafted and waiting for your showings and feedback.", "generated_at": "2026-12-14T16:05:00Z", "briefing": "## Today\n- Seller updates drafted for all 4 listings\n- 3 buyer touch-bases drafted\n- Condition date tomorrow on 88 Sample Lane"}],
+  "bottom_line": [
+    {"text": "Add showings and feedback to the 4 seller updates, then send.", "done_when": "action:1"},
+    {"text": "Condition date tomorrow on 88 Sample Lane: confirm the inspection report is in."}
+  ],
+  "actions": [
+    {"rank": 1, "action": "Finish and send the 4 seller updates", "why": "Monday client updates", "owner": "Me", "when": "Morning", "date": "2026-12-14"},
+    {"rank": 2, "action": "Send the 3 buyer touch-bases", "why": "Monday client updates", "owner": "Me", "when": "Before lunch", "date": "2026-12-14"},
+    {"rank": 3, "action": "Call the lender about the condition date", "why": "Financing condition due tomorrow", "owner": "Me", "when": "Afternoon", "date": "2026-12-14"}
+  ],
+  "schedule": [
+    {"time": "10:00 AM", "title": "Team meeting", "note": "", "flag": ""},
+    {"time": "2:00 PM", "title": "Listing appointment: 15 Example Court", "note": "CMA is in Drive", "flag": ""}
+  ],
+  "upcoming": [
+    {"date": "2026-12-15", "label": "Financing condition: 88 Sample Lane", "kind": "deadline"},
+    {"date": "2026-12-18", "label": "Possession: 4 Demo Bay", "kind": "client"}
+  ],
+  "emails": [
+    {"from": "Buyer's agent (88 Sample Lane)", "summary": "Asking for the inspection report", "why": "Reply today"}
+  ],
+  "drafts": [
+    {"id": "d1", "who": "Claude", "what": "Seller update: 123 Sample Street", "to": "the sellers", "note": "Add showings and feedback", "suggest": "Send after you add this week's 4 showings"}
+  ],
+  "calls": [],
+  "todos": [
+    {"id": "t1", "date": "2026-12-14", "time": "", "title": "Order sign for 15 Example Court", "kind": "task", "note": ""}
+  ],
+  "musts": [],
+  "stats": [
+    {"id": "conv", "label": "Conversations this week", "value": 12, "prev": 18, "target": 20, "unit": "", "window": "This week", "good": "up", "note": ""},
+    {"id": "listings", "label": "Active listings", "value": 4, "prev": 4, "target": null, "unit": "", "window": "Today", "good": "none", "note": ""}
+  ],
+  "funnel": [
+    {"stage": "Conversations", "this_week": 12, "q4": 140, "target": 90, "target_note": ""},
+    {"stage": "Appointments", "this_week": 2, "q4": 18, "target": null, "target_note": ""},
+    {"stage": "Signed", "this_week": 1, "q4": 7, "target": null, "target_note": ""},
+    {"stage": "Firm", "this_week": 0, "q4": 5, "target": null, "target_note": ""},
+    {"stage": "Closed", "this_week": 1, "q4": 6, "target": 10, "target_note": ""}
+  ],
+  "goals": [
+    {"goal": "Q4 closings", "horizon": "Dec 31", "status": "on_track", "current": 6, "target": 10, "note": ""}
+  ],
+  "deals": [
+    {"id": "88-sample-lane", "stage": "conditional", "name": "Sample Buyers", "side": "Buyer", "address": "88 Sample Lane", "key_label": "Financing", "key_date": "2026-12-15", "next": "Confirm with lender", "flag": "Due tomorrow"},
+    {"id": "123-sample-street", "stage": "listed", "name": "Sample Sellers", "side": "Seller", "address": "123 Sample Street", "key_label": "", "key_date": "", "next": "Weekly update", "flag": ""}
+  ],
+  "hit_counters": [
+    {"mls": "A0000000", "address": "123 Sample Street", "price": 649900, "portals": 412, "views": 188, "favs": 11, "poss": 6, "views_14d": 21, "published": 9, "agent_views": 140, "as_of": "2026-12-14", "since": "2026-12-07", "d_portals": 16, "d_favs": 3, "d_poss": 1, "d_views": 18}
+  ],
+  "open_houses": [
+    {"date": "2026-12-19", "time": "2 to 4 PM", "address": "123 Sample Street", "host": "Me", "status": "booked", "checklist_done": 3, "checklist_total": 6, "note": ""}
+  ],
+  "clients": [
+    {"name": "Sample Sellers", "type": "Seller", "status": "draft"},
+    {"name": "Sample Buyers", "type": "Buyer", "status": "to_do"}
+  ],
+  "touches": [
+    {"date": "2026-12-16", "name": "Past Client", "kind": "Home anniversary"}
+  ],
+  "leads": [
+    {"name": "Jamie S.", "source": "realtor.ca", "score": 7, "address": "123 Sample Street", "line": "Reply today with showing times"}
+  ],
+  "team": [
+    {"task": "Order open house signs", "owner": "Assistant", "status": "in_progress"}
+  ],
+  "content": [
+    {"date": "2026-12-16", "channel": "Instagram", "piece": "Market update reel", "who": "Me", "status": "needs_you"}
+  ],
+  "projects": [
+    {"name": "2027 business plan", "area": "Team", "status": "moving", "where": "Draft goals written", "next_step": "Review with coach", "owner": "Me", "updated": "2026-12-11"}
+  ],
+  "tasks": [],
+  "top10": []
+}

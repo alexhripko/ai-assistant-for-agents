@@ -1,0 +1,23 @@
+{
+  "agent": "Your Name, Your Brokerage",
+  "sample": true,
+  "address": "123 Sample Street",
+  "week_of": "Dec 14, 2026",
+  "list_price": 649900,
+  "dom": 24,
+  "showings": 4, "showings_prev": 2,
+  "rca_views": 247, "rca_views_prev": 204,
+  "rca_fav": 9, "rca_fav_prev": 6,
+  "rca_dir": 5, "rca_dir_prev": 2,
+  "iguide": 17, "iguide_prev": 20,
+  "mls_portals": 412, "mls_portals_prev": 396,
+  "mls_client_views": 188, "mls_client_views_prev": 170,
+  "mls_fav": 11, "mls_fav_prev": 8,
+  "mls_poss": 6, "mls_poss_prev": 5,
+  "mls_14d": 21, "mls_14d_prev": 15,
+  "comps": [
+    {"address": "45 Example Avenue", "status": "Active", "price": 675000, "dom": 40, "note": "larger lot"},
+    {"address": "8 Placeholder Road", "status": "Pending", "price": 639000, "dom": 12, "note": "similar layout"},
+    {"address": "210 Demo Crescent", "status": "Sold", "price": 655000, "dom": 18, "note": "updated kitchen", "sold_date": "Dec 9"}
+  ]
+}

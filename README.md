@@ -31,6 +31,20 @@ The regular Claude chat window is the same experience as ChatGPT or Gemini. It c
 - **[My assistant's job description](job-description.md)**: a fill-in-the-blanks version of my `CLAUDE.md`, plus every job I've taught my assistant and the safety rules I use.
 - **[My daily dashboard and Monday seller updates](dashboard-and-monday-updates.md)**: how they work, with prompts you can paste into Claude Code to build your own.
 
+## Ready-made pieces (plan first, code if you want it)
+
+Each folder starts with a plain-English guide. The code is there if you or your Claude want it.
+
+- **[Monday seller updates](monday-updates/)**: the actual skill my assistant runs every Monday ([SKILL.md](monday-updates/SKILL.md)), plus the stats card script and a sample.
+- **[Buyer home scorecard](buyer-scorecard/)**: a scorecard buyers use to rate homes after showings. Runs free on your Google account. Start with the [README](buyer-scorecard/README.md).
+- **[Daily dashboard](dashboard/PLAN.md)**: the build plan, a sample day of data, and my cleaned code in [dashboard/code](dashboard/code/) if you want to see how it's done.
+
+| Seller stats card | Buyer scorecard |
+|---|---|
+| ![Seller stats card with sample data](screenshots/seller-stats-card.png) | ![Buyer scorecard with sample buyers](screenshots/buyer-scorecard.png) |
+
+*All screenshots use made-up sample data.*
+
 ## Two things that made the biggest difference
 
 - **Treat it like onboarding an employee, not using software.** It won't be useful on day one without context. Everything you tell it about your business gets saved, so you're not repeating yourself.
